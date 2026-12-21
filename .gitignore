@@ -1,0 +1,11 @@
+private/
+.env*
+*.iso
+*.zip
+*.log
+*.key
+*.pem
+*.vdi
+*.vhd*
+*.ova
+*.lic
