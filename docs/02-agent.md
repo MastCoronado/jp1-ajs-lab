@@ -18,6 +18,22 @@ Managerから見た通信状態、実行先OS上のAgentサービスの稼働状
 
 第3問の振り返り　SV03へのRDP接続は成功し、OSは稼働中、JP1/AJS3サービスは実行中。SV01からのJP1通信は引き続き接続不可。サービスの表示だけではジョブを受け付けて実行できるかは判断できない。
 
+## STEP 2-3　実行エージェント情報の読み方（机上）
+
+ManagerのJP1MGR01で `ajsagtshow -a TOKYO_DB01` を使う想定。以下は模擬出力の抜粋。
+
+```text
+HOSTNAME:JP1MGR01
+AGENT       STATUS HOST   CON-EXE
+TOKYO_DB01  Ef     SV102        5
+```
+
+実行エージェント名はTOKYO_DB01、実行ホストはSV102。STATUSのEfはジョブの受付・配信が有効であることを示す。CON-EXEの5は同時実行数の上限を表す。[日立の出力例](https://itpfdoc.hitachi.co.jp/manuals/3021/30213L4100/H03L4100.PDF#page=40)
+
+### 一次報告の練習
+
+別途確認した通信状態は「接続不可」。業務用PCからSV102へのRDP接続は成功し、Windows上のJP1/AJS3サービスは実行中だった。RDPとJP1では接続元や通信の用途が異なるため、原因は未特定と報告する。次にManagerとAgentのログを照合し、名前解決や通信経路を調べる。[日立の受付配信制限と通信状態の対応表](https://itpfdoc.hitachi.co.jp/manuals/3021/30213L4310/H03L4310.PDF#page=154)
+
 ## 検証記録（未実施）
 
 対象版・方式／事前状態／操作と根拠／期待値／実測／判定／復旧結果を記入する。
